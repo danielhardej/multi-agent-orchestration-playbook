@@ -1,0 +1,21 @@
+{
+  "name": "correlation-id",
+  "story": "Add a correlation ID to every log line in readings, billing and notifications, using a new shared logger in packages/logging. Update the on-call runbook.",
+  "repoCheck": "npm run verify",
+  "fenced": ["services/billing/src/billingRun.ts"],
+  "outOfScope": ["jobs/**"],
+  "orchestrator": { "owns": ["package.json", "package-lock.json", "tsconfig.json"], "before": ["Add packages/logging to the workspace in package.json and the lockfile."], "after": ["Run npm run verify once, exactly as written."], "modelTier": "session" },
+  "waves": [
+    { "wave": 0, "runs": "alone", "workstreams": [
+      { "id": "logging", "task": "Create packages/logging with its tests.", "owns": ["packages/logging/**"], "doneCheck": "npx vitest run packages/logging", "modelTier": "mid" }
+    ] },
+    { "wave": 1, "runs": "parallel", "workstreams": [
+      { "id": "readings", "task": "Use the shared logger and add a correlation ID to every log line.", "owns": ["services/readings/**", "package-lock.json"], "doneCheck": "npx vitest run services/readings", "modelTier": "mid" },
+      { "id": "billing", "task": "Use the shared logger and add a correlation ID to every log line.", "owns": ["services/billing/**", "package-lock.json"], "except": ["services/billing/src/billingRun.ts"], "doneCheck": "npx vitest run services/billing", "modelTier": "mid" },
+      { "id": "notifications", "task": "Use the shared logger and add a correlation ID to every log line.", "owns": ["services/notifications/**", "package-lock.json"], "doneCheck": "npx vitest run services/notifications", "modelTier": "mid" }
+    ] },
+    { "wave": 2, "runs": "alone", "workstreams": [
+      { "id": "runbook", "task": "Update the on-call runbook for correlation IDs.", "owns": ["docs/runbooks/on-call.md"], "doneCheck": "[DOCS_CHECK: choose one repo-root command for the runbook]", "modelTier": "lighter" }
+    ] }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "fleet-demo",
+  "story": "Add validation tests for the route handlers in readings, billing and notifications.",
+  "repoCheck": "npm run verify",
+  "fenced": ["services/billing/src/billingRun.ts", "package.json", "package-lock.json"],
+  "orchestrator": { "owns": [], "after": ["Run npm run verify once, exactly as written."], "modelTier": "session" },
+  "waves": [{ "wave": 0, "runs": "parallel", "workstreams": [
+    { "id": "readings", "task": "Add validation tests for the route handlers. Test files only: don't change source files. Expected values come from each route's documented contract, not from calling the code under test.", "owns": ["services/readings/**"], "doneCheck": "npx vitest run services/readings", "modelTier": "lighter" },
+    { "id": "billing", "task": "Add validation tests for the route handlers. Test files only: don't change source files. Expected values come from each route's documented contract, not from calling the code under test.", "owns": ["services/billing/**"], "except": ["services/billing/src/billingRun.ts"], "doneCheck": "npx vitest run services/billing", "modelTier": "lighter" },
+    { "id": "notifications", "task": "Add validation tests for the route handlers. Test files only: don't change source files. Expected values come from each route's documented contract, not from calling the code under test.", "owns": ["services/notifications/**"], "doneCheck": "npx vitest run services/notifications", "modelTier": "lighter" }
+  ] }]
+}

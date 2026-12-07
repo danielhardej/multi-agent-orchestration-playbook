@@ -1,0 +1,22 @@
+{
+  "name": "money-type",
+  "story": "Every meter-platform service uses a shared Money type for dollar amounts.",
+  "plan": "docs/plans/money-type.md",
+  "repoCheck": "npm run verify",
+  "fenced": ["services/billing/src/billingRun.ts"],
+  "orchestrator": {
+    "owns": ["package.json", "package-lock.json", "tsconfig.json", "CHANGELOG.md"],
+    "after": ["Update CHANGELOG.md.", "Run npm run verify once, exactly as written."],
+    "modelTier": "session"
+  },
+  "waves": [
+    { "wave": 0, "runs": "alone", "workstreams": [
+      { "id": "domain", "task": "Add the Money type and its tests.", "owns": ["packages/domain/**"], "doneCheck": "npx vitest run packages/domain", "modelTier": "mid" }
+    ] },
+    { "wave": 1, "runs": "parallel", "workstreams": [
+      { "id": "readings", "task": "Adopt Money.", "owns": ["services/readings/**"], "doneCheck": "npx vitest run services/readings", "modelTier": "mid" },
+      { "id": "billing", "task": "Adopt Money.", "owns": ["services/billing/**"], "except": ["services/billing/src/billingRun.ts"], "doneCheck": "npx vitest run services/billing", "modelTier": "mid" },
+      { "id": "notifications", "task": "Adopt Money.", "owns": ["services/notifications/**"], "doneCheck": "npx vitest run services/notifications", "modelTier": "mid" }
+    ] }
+  ]
+}

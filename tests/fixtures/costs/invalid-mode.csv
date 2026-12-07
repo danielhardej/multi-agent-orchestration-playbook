@@ -1,0 +1,3 @@
+date,task,mode,workstreams,session_model,subagent_model,elapsed_min,credits,review_min,rework_commits,notes
+2026-12-07,Illustrative tests,single,1,session,,42,180,20,1,Illustrative
+2026-12-07,Illustrative tests,invalid,3,session,lighter,18,260,25,2,Illustrative

@@ -1,0 +1,1 @@
+{"name":"fixture","story":"Illustrative ownership check.","repoCheck":"npm run verify","fenced":[],"orchestrator":{"owns":[],"after":["Run npm run verify."],"modelTier":"session"},"waves":[{"wave":0,"runs":"alone","workstreams":[{"id":"readings","task":"Check readings.","owns":["services/readings/**"],"doneCheck":"npx vitest run services/readings","modelTier":"mid"}]}]}

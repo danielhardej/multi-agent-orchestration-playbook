@@ -1,0 +1,13 @@
+{
+  "name": "fleet-orchestration-token-matrix-kit",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/check-ownership.test.mjs tests/fleet-prompt.test.mjs tests/cost-summary.test.mjs tests/kit-lint.test.mjs",
+    "check": "node tools/check-ownership.mjs",
+    "prompt": "node tools/fleet-prompt.mjs",
+    "cost": "node tools/cost-summary.mjs",
+    "lint:kit": "node tools/kit-lint.mjs"
+  }
+}
