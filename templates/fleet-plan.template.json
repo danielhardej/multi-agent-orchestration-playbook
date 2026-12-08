@@ -1,0 +1,22 @@
+{
+  "name": "shared-package-rollout",
+  "story": "Adopt a shared package in service-a and service-b.",
+  "plan": "docs/plans/shared-package-rollout.md",
+  "repoCheck": "npm run verify",
+  "fenced": ["services/service-b/src/protected.ts"],
+  "orchestrator": {
+    "owns": ["package.json", "package-lock.json", "tsconfig.json", "CHANGELOG.md"],
+    "before": ["Prepare the shared package workspace and dependency changes."],
+    "after": ["Update CHANGELOG.md.", "Run npm run verify once, exactly as written."],
+    "modelTier": "session"
+  },
+  "waves": [
+    { "wave": 0, "runs": "alone", "workstreams": [
+      { "id": "shared", "task": "Add the shared package and its tests.", "owns": ["packages/shared/**"], "doneCheck": "npx vitest run packages/shared", "modelTier": "mid" }
+    ] },
+    { "wave": 1, "runs": "parallel", "workstreams": [
+      { "id": "service-a", "task": "Adopt the shared package.", "owns": ["services/service-a/**"], "doneCheck": "npx vitest run services/service-a", "modelTier": "mid" },
+      { "id": "service-b", "task": "Adopt the shared package.", "owns": ["services/service-b/**"], "except": ["services/service-b/src/protected.ts"], "doneCheck": "npx vitest run services/service-b", "modelTier": "mid" }
+    ] }
+  ]
+}
