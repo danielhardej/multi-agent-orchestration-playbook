@@ -1,0 +1,5 @@
+node_modules/
+KIT-BRIEF.md
+*.local.csv
+*.local.json
+# Keep your team's real cost log as cost-log/*.local.csv, or in a private repo.
