@@ -1,0 +1,5 @@
+date,task,mode,workstreams,session_model,subagent_model,elapsed_min,credits,review_min,rework_commits,notes
+2026-12-01,validation-tests,single,1,session,none,42,180,20,1,Illustrative single-agent validation-test baseline
+2026-12-01,validation-tests,fleet,3,session,lighter,18,260,25,1,Illustrative fleet validation-test run
+2026-12-02,money-type,single,1,session,none,60,240,30,2,Illustrative single-agent Money baseline
+2026-12-02,money-type,fleet,4,session,mid,35,330,35,2,Illustrative Money waves including the shared prerequisite
