@@ -1,6 +1,6 @@
 # Multi-Agent /fleet Orchestration & Token Matrix
 
-Decompose before you fan out, give every file one owner, and measure what a fleet costs before you review it in batches.
+## Take home pack for Module 5: Safe Parallel Orchestration with `/fleet`
 
 Use this kit when you turn an approved plan into independent workstreams. Copy its worksheets, prompts and rules into your own repo; meter-platform is a fictional sample repo.
 
@@ -19,15 +19,15 @@ Also included: the three tools below; [how /fleet works](docs/how-fleet-works.md
 
 ## Three rules
 
-Decompose before you fan out.
+1. Decompose before you fan out.
 
-Give every file one owner.
+2. Give every file one owner.
 
-Measure the cost, then review in batches.
+3. Measure the cost, then review in batches.
 
 ## The tools
 
-Use Node.js 20 or later. There are no dependencies and no install step. Run these commands from this kit's root:
+Use Node.js 22 or later. There are no dependencies and no install step. Run these commands from this kit's root:
 
 ```bash
 npm run check -- examples/money-type/fleet-plan.json
